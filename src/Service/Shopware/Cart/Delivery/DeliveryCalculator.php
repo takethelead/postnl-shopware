@@ -15,6 +15,7 @@ use Shopware\Core\Checkout\Cart\Delivery\DeliveryCalculator as ShopwareDeliveryC
 use Shopware\Core\Checkout\Cart\Delivery\Struct\Delivery;
 use Shopware\Core\Checkout\Cart\Delivery\Struct\DeliveryCollection;
 use Shopware\Core\Checkout\Cart\LineItem\CartDataCollection;
+use Shopware\Core\Checkout\Cart\Price\CashRounding;
 use Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator;
 use Shopware\Core\Checkout\Cart\Price\Struct\QuantityPriceDefinition;
 use Shopware\Core\Checkout\Cart\Tax\PercentageTaxRuleBuilder;
@@ -31,11 +32,12 @@ class DeliveryCalculator extends ShopwareDeliveryCalculator
     public function __construct(
         QuantityPriceCalculator $priceCalculator,
         PercentageTaxRuleBuilder $percentageTaxRuleBuilder,
+        CashRounding $cashRounding,
         ShippingMethodDataExtractor $shippingMethodDataExtractor,
         ConfigService $configService
     )
     {
-        parent::__construct($priceCalculator, $percentageTaxRuleBuilder);
+        parent::__construct($priceCalculator, $percentageTaxRuleBuilder, $cashRounding);
 
         $this->priceCalculator = $priceCalculator;
         $this->shippingMethodDataExtractor = $shippingMethodDataExtractor;

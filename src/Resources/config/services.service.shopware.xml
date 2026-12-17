@@ -62,6 +62,7 @@
                  decorates="Shopware\Core\Checkout\Cart\Delivery\DeliveryCalculator">
             <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
             <argument type="service" id="Shopware\Core\Checkout\Cart\Tax\PercentageTaxRuleBuilder"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\CashRounding"/>
             <argument type="service" id="PostNL\Shopware6\Service\Shopware\DataExtractor\ShippingMethodDataExtractor"/>
             <argument type="service" id="PostNL\Shopware6\Service\Shopware\ConfigService"/>
         </service>
